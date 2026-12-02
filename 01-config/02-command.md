@@ -21,7 +21,18 @@ sudo ./aws/install --update
 
 # Borrar el instalador
 rm -r aws awscliv2.zip
+
+# Instalar en macOS (Intel y Apple Silicon, mismo instalador)
+curl "https://awscli.amazonaws.com/AWSCLIV2.pkg" -o "AWSCLIV2.pkg"
+sudo installer -pkg AWSCLIV2.pkg -target /
+
+# Actualizar en macOS: se repiten los dos comandos anteriores
+
+# Borrar el instalador en macOS
+rm AWSCLIV2.pkg
 ```
+
+> **macOS (zsh):** si al pegar un bloque con líneas que empiezan por `#` te sale `zsh: command not found: #`, corre una vez `echo "setopt interactive_comments" >> ~/.zshrc` y abre una terminal nueva. O pega los comandos sin las líneas de comentario.
 
 ## 2. Configuración inicial
 

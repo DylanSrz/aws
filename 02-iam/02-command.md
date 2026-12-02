@@ -14,7 +14,7 @@ aws sts get-caller-identity
 aws configure get region
 ```
 
-Los comandos de configuración de la CLI están en [`01-CONFIGURACION`](../01-CONFIGURACION/02-command.md).
+Los comandos de configuración de la CLI están en [`01-config`](../01-config/02-command.md).
 
 ## 2. Usuarios
 
@@ -151,7 +151,7 @@ Políticas que usamos en el curso:
 
 ## 8. Roles y perfiles de instancia
 
-Tienen su propia carpeta: [`04-ROLES`](../04-ROLES/02-command.md).
+Tienen su propia carpeta: [`04-roles`](../04-roles/02-command.md).
 
 ## 9. Grupos
 

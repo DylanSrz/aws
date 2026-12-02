@@ -45,14 +45,21 @@ Si `unzip` no existe: `sudo apt install unzip`.
 
 > No uses `sudo apt install awscli`: puede instalar la versión 1 o una desactualizada.
 
-**Windows y macOS:** sigue la guía oficial:
-https://docs.aws.amazon.com/es_es/cli/latest/userguide/getting-started-install.html
-
-Al terminar puedes borrar el instalador:
+**macOS:**
 
 ```bash
-rm -r aws awscliv2.zip
+curl "https://awscli.amazonaws.com/AWSCLIV2.pkg" -o "AWSCLIV2.pkg"
+sudo installer -pkg AWSCLIV2.pkg -target /
+aws --version
+rm AWSCLIV2.pkg
 ```
+
+> No hace falta Homebrew ni Rosetta: el instalador sirve para Mac Intel y Apple Silicon (M1/M2/M3...).
+
+**Windows:** sigue la guía oficial:
+https://docs.aws.amazon.com/es_es/cli/latest/userguide/getting-started-install.html
+
+Al terminar puedes borrar el instalador (en Linux: `rm -r aws awscliv2.zip`; en macOS: `rm AWSCLIV2.pkg`).
 
 ### 3. Configurar la AWS CLI
 
