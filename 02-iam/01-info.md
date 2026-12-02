@@ -1,4 +1,4 @@
-# IAM (versión para Windows)
+# IAM
 
 ## ¿Qué es?
 
@@ -24,8 +24,6 @@ IAM (Identity and Access Management) es el servicio de AWS que controla quién p
 IAM es la recepción de un edificio. El usuario es el carné de cada empleado, el grupo es el área a la que pertenece, la política es la lista de pisos a los que puede entrar y el rol es un carné de visitante que se presta por un rato.
 
 ## Comandos básicos
-
-Estos comandos funcionan igual en PowerShell y en el Símbolo del sistema (CMD). Escribe cada uno en una sola línea. Si un valor tiene coma, ponlo entre comillas.
 
 ### Identidad
 
@@ -66,8 +64,6 @@ Estos comandos funcionan igual en PowerShell y en el Símbolo del sistema (CMD).
 | `aws iam get-role-policy --role-name <rol> --policy-name <nombre>`                                        | Muestra el contenido de una política del rol |
 | `aws iam delete-role-policy --role-name <rol> --policy-name <nombre>`                                     | Borra una política del rol                   |
 | `aws iam delete-role --role-name <rol>`                                                                   | Borra el rol (sin políticas ni perfil)       |
-
-Los archivos `confianza.json` y `permisos.json` se crean con el Bloc de notas, en la carpeta desde donde corres el comando. Si están en otra carpeta, usa la ruta completa con barras: `file://C:/Users/<tu-usuario>/Desktop/confianza.json`.
 
 ### Perfiles de instancia
 

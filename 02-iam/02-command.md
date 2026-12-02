@@ -1,15 +1,8 @@
-# Comandos de IAM con AWS CLI (Windows)
+# Comandos de IAM con AWS CLI
 
 Los valores entre `< >` se reemplazan por los tuyos. Ejemplo: `<usuario>` → `ana`.
 
-Escribe cada comando en una sola línea. Funcionan igual en PowerShell y en el Símbolo del sistema (CMD).
-
-## 0. Notas para Windows
-
-- **Comillas en los valores con coma:** si un valor tiene coma, ponlo entre comillas dobles. Por ejemplo `"Key=area,Value=desarrollo"`. PowerShell interpreta la coma como separador si no están.
-- **Carpeta de configuración:** los archivos de la CLI están en `C:\Users\<tu-usuario>\.aws\`. Para ver tu carpeta de usuario corre `echo %USERPROFILE%` en CMD o `echo $env:USERPROFILE` en PowerShell. Puedes abrir `credentials` y `config` con el Bloc de notas.
-- **Rutas con `file://`:** si el archivo está en la carpeta donde estás parado, usa solo el nombre (`file://confianza.json`). Si está en otra carpeta, usa la ruta completa con barras normales: `file://C:/Users/<tu-usuario>/Desktop/confianza.json`.
-- **Crear archivos JSON:** usa el Bloc de notas y guarda el archivo con codificación UTF-8. No uses Word porque le agrega formato que rompe el JSON.
+Escribe cada comando en una sola línea.
 
 ## 1. Antes de empezar
 
@@ -50,7 +43,7 @@ aws iam delete-user --user-name <usuario>
 
 ```bash
 # Agregar o cambiar una etiqueta (Key y Value van con mayúscula inicial)
-aws iam tag-user --user-name <usuario> --tags "Key=<clave>,Value=<valor>"
+aws iam tag-user --user-name <usuario> --tags Key=<clave>,Value=<valor>
 
 # Ver las etiquetas
 aws iam list-user-tags --user-name <usuario>
@@ -95,6 +88,8 @@ aws iam get-user-policy --user-name <usuario> --policy-name <nombre>
 # Borrar
 aws iam delete-user-policy --user-name <usuario> --policy-name <nombre>
 ```
+
+Los comandos con `file://` buscan el archivo en la carpeta donde estás parado.
 
 ## 5. Llaves de acceso
 
@@ -202,7 +197,7 @@ IAM no deja borrar algo que todavía está en uso.
 1. Borrar sus llaves de acceso.
 2. Quitar sus políticas administradas y borrar sus políticas en línea.
 3. Borrar el usuario.
-4. Eliminar su perfil de `C:\Users\<tu-usuario>\.aws\credentials` y `C:\Users\<tu-usuario>\.aws\config`, si lo configuraste.
+4. Eliminar su perfil de `~/.aws/credentials` y `~/.aws/config`, si lo configuraste.
 
 ## 13. Errores frecuentes
 
@@ -210,13 +205,12 @@ IAM no deja borrar algo que todavía está en uso.
 |---|---|---|
 | `AccessDenied ... no identity-based policy allows` | A tu usuario le falta el permiso | Adjuntar la política que falta |
 | `AccessDenied ... explicit deny in a service control policy` | La cuenta lo bloquea | No se arregla con permisos del usuario |
-| `ParamValidation` | El comando está mal escrito | Revisar parámetros, comillas y mayúsculas |
+| `ParamValidation` | El comando está mal escrito | Revisar parámetros y mayúsculas |
 | `NoSuchEntity` | Lo que buscas no existe o no está adjunto | Listar antes de quitar o borrar |
 | `EntityAlreadyExists` | Ya existe algo con ese nombre | Usar otro nombre o borrar el anterior |
 | `DeleteConflict` | Todavía tiene algo asociado | Seguir el orden para borrar |
 | `LimitExceeded` al crear una llave | El usuario ya tiene dos llaves | Borrar una antes de crear otra |
 | `NoRegion` | El perfil no tiene región | `aws configure set region <región> --profile <perfil>` |
-| `'aws' no se reconoce como un comando` | La CLI no está instalada o la terminal es anterior a la instalación | Cerrar y abrir de nuevo la terminal; si sigue igual, reinstalar AWS CLI v2 |
 
 ## 14. Reglas de seguridad
 

@@ -6,9 +6,8 @@ Crear, consultar, editar, probar y eliminar un usuario IAM desde la AWS CLI, apl
 
 ## Antes de empezar
 
-- AWS CLI v2 instalada en Windows (instalador MSI) y configurada con tu usuario administrador.
-- Abre PowerShell o el Símbolo del sistema (CMD) y corre `aws sts get-caller-identity`. Confirma que respondes como tu usuario.
-- Averigua la carpeta de tu usuario de Windows: en CMD corre `echo %USERPROFILE%`, o en PowerShell corre `echo $env:USERPROFILE`. Ahí está la carpeta `.aws`.
+- AWS CLI v2 instalada y configurada con tu usuario administrador.
+- Corre `aws sts get-caller-identity` y confirma que respondes como tu usuario.
 - Ten abierto `info.md`: ahí están los comandos que necesitas.
 
 ## Parte 1: Crear
@@ -21,9 +20,9 @@ Crear, consultar, editar, probar y eliminar un usuario IAM desde la AWS CLI, apl
 
 ## Parte 2: Editar
 
-4. Agrégale una etiqueta que indique su área. Pon el valor de `--tags` entre comillas:
+4. Agrégale una etiqueta que indique su área:
 
-   `aws iam tag-user --user-name dev-<tu-nombre> --tags "Key=area,Value=desarrollo"`
+   `aws iam tag-user --user-name dev-<tu-nombre> --tags Key=area,Value=desarrollo`
 
 5. Cámbiale el nombre a `lector-<tu-nombre>`:
 
@@ -76,7 +75,7 @@ IAM no deja borrar un usuario que todavía tiene algo asociado. Hazlo en este or
 17. Confirma que no le quedan políticas adjuntas.
 18. Borra el usuario.
 19. Lista los usuarios y confirma que ya no aparece.
-20. Elimina el bloque `[lector]` de los archivos `C:\Users\<tu-usuario>\.aws\credentials` y `C:\Users\<tu-usuario>\.aws\config`. Puedes abrirlos con el Bloc de notas.
+20. Elimina el bloque `[lector]` de `~/.aws/credentials` y de `~/.aws/config`.
 
 **Reto:** intenta borrar el usuario antes de borrar su llave y lee el error que aparece.
 

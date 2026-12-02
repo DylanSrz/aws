@@ -30,13 +30,13 @@ No existe "iniciar sesión" ni "cerrar sesión": cada comando viaja firmado con 
 
 ## Estructura de un comando
 
-```text
+```
 aws <servicio> <acción> [opciones]
 ```
 
 Ejemplo:
 
-```powershell
+```bash
 aws iam create-user --user-name ana
 ```
 
@@ -45,18 +45,14 @@ aws iam create-user --user-name ana
 | Programa | `aws` | Llama a la CLI |
 | Servicio | `iam` | Con qué servicio hablas |
 | Acción | `create-user` | Qué quieres hacer |
-| Opciones | `--user-name <nombre-de-usuario>` | Los datos de la acción |
+| Opciones | `--user-name <Nombre de usuaroi>` | Los datos de la acción |
 
 ## Dónde se guarda la configuración
 
-En Windows, los archivos se guardan dentro de la carpeta del usuario:
-
 | Archivo | Qué contiene |
 |---|---|
-| `%USERPROFILE%\.aws\credentials` | Las llaves de acceso de cada perfil |
-| `%USERPROFILE%\.aws\config` | La región y el formato de cada perfil |
-
-Desde PowerShell, la ruta equivalente es `$HOME\.aws\credentials` y `$HOME\.aws\config`.
+| `~/.aws/credentials` | Las llaves de acceso de cada perfil |
+| `~/.aws/config` | La región y el formato de cada perfil |
 
 Son archivos de texto en tu computador, fuera de la carpeta del proyecto.
 
@@ -98,8 +94,8 @@ La consola web es ir al banco y hacer el trámite en la ventanilla. La CLI es ha
 | `aws configure --profile <perfil>` | Crea o modifica un perfil con otro nombre |
 | `aws configure list-profiles` | Lista los perfiles guardados |
 | `aws <comando> --profile <perfil>` | Ejecuta un comando con ese perfil |
-| `$env:AWS_PROFILE = "<perfil>"` | Usa ese perfil en la sesión actual de PowerShell |
-| `Remove-Item Env:AWS_PROFILE` | Vuelve al perfil por defecto en esa sesión |
+| `export AWS_PROFILE=<perfil>` | Usa ese perfil en toda la terminal |
+| `unset AWS_PROFILE` | Vuelve al perfil por defecto |
 
 ### Opciones que sirven en cualquier comando
 
@@ -125,8 +121,7 @@ La consola web es ir al banco y hacer el trámite en la ventanilla. La CLI es ha
 - **La región de la CLI y la de la consola deben coincidir**, o no verás lo que creaste.
 - **Los servicios globales, como IAM, no necesitan región.** Los regionales, como EC2, sí.
 - **Las llaves nunca se suben a GitHub** ni se guardan en la carpeta del proyecto.
-- Los ejemplos de variables de entorno de este documento usan **PowerShell**. Si usas CMD, la sintaxis es diferente.
 
 ## Para qué lo usamos en la semana 1
 
-Es la herramienta con la que hacemos toda la práctica: crear usuarios y roles en IAM, subir archivos a S3 y lanzar la instancia EC2. Lo que se configura aquí es lo que usa después el código TypeScript con el SDK, que lee las mismas llaves de `%USERPROFILE%\.aws\credentials`.
+Es la herramienta con la que hacemos toda la práctica: crear usuarios y roles en IAM, subir archivos a S3 y lanzar la instancia EC2. Lo que se configura aquí es lo que usa después el código TypeScript con el SDK, que lee las mismas llaves de `~/.aws/credentials`.

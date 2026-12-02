@@ -1,38 +1,31 @@
-# Comandos de configuración de la AWS CLI (Windows)
+# Comandos de configuración de la AWS CLI
 
 Los valores entre `< >` se reemplazan por los tuyos. Ejemplo: `<región>` → `us-east-2`.
 
-> Los comandos de este documento están escritos para **PowerShell** (la terminal recomendada en Windows). Los comandos propios de AWS CLI son iguales en PowerShell, CMD y Linux; lo que cambia es la sintaxis de la terminal para rutas, archivos y variables de entorno.
-
 ## 1. Instalación
 
-```powershell
+```bash
 # Ver si está instalada y qué versión
 aws --version
 
 # Ver dónde está instalada
-(Get-Command aws).Source
+which aws
 
-# También funciona en PowerShell y CMD
-where.exe aws
+# Instalar en Linux
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
+unzip awscliv2.zip
+sudo ./aws/install
+
+# Actualizar en Linux (con el instalador ya descargado y descomprimido)
+sudo ./aws/install --update
+
+# Borrar el instalador
+rm -r aws awscliv2.zip
 ```
-
-Si no está instalada, descarga el instalador oficial de AWS CLI v2 para Windows desde:
-
-https://docs.aws.amazon.com/es_es/cli/latest/userguide/getting-started-install.html
-
-Ejecuta el instalador MSI descargado y sigue los pasos. Después, cierra y vuelve a abrir PowerShell.
-
-```powershell
-# Comprobar la instalación
-aws --version
-```
-
-Para actualizar, descarga y ejecuta el instalador MSI más reciente. El instalador actualiza la instalación existente.
 
 ## 2. Configuración inicial
 
-```powershell
+```bash
 # Configurar llaves, región y formato
 aws configure
 
@@ -42,7 +35,7 @@ aws configure list
 
 ## 3. Comprobar la conexión
 
-```powershell
+```bash
 # ¿Quién soy?
 aws sts get-caller-identity
 
@@ -55,7 +48,7 @@ aws sts get-caller-identity --query "Arn" --output text
 
 ## 4. Región
 
-```powershell
+```bash
 # Ver la región configurada
 aws configure get region
 
@@ -65,16 +58,14 @@ aws configure set region <región>
 # Usar otra región en un solo comando
 aws ec2 describe-instances --region <región>
 
-# Usar otra región en la sesión actual de PowerShell
-$env:AWS_REGION = "<región>"
-
-# Quitar la variable de la sesión actual
-Remove-Item Env:AWS_REGION
+# Usar otra región en toda la terminal
+export AWS_REGION=<región>
+unset AWS_REGION
 ```
 
 ## 5. Formato de salida
 
-```powershell
+```bash
 # Ver el formato configurado
 aws configure get output
 
@@ -93,7 +84,7 @@ aws iam list-users --output table
 
 ## 6. Perfiles
 
-```powershell
+```bash
 # Crear o modificar un perfil
 aws configure --profile <perfil>
 
@@ -106,11 +97,11 @@ aws configure list --profile <perfil>
 # Usar un perfil en un solo comando
 aws sts get-caller-identity --profile <perfil>
 
-# Usar un perfil durante la sesión actual de PowerShell
-$env:AWS_PROFILE = "<perfil>"
+# Usar un perfil en toda la terminal
+export AWS_PROFILE=<perfil>
 
-# Volver al perfil por defecto en esta sesión
-Remove-Item Env:AWS_PROFILE
+# Volver al perfil por defecto
+unset AWS_PROFILE
 
 # Cambiar la región de un perfil
 aws configure set region <región> --profile <perfil>
@@ -118,29 +109,29 @@ aws configure set region <región> --profile <perfil>
 
 ## 7. Archivos de configuración
 
-```powershell
-# Ver la carpeta y los archivos de AWS
-Get-ChildItem "$HOME\.aws"
+```bash
+# Ver los archivos
+ls ~/.aws
 
 # Ver la región y el formato de cada perfil
-Get-Content "$HOME\.aws\config"
+cat ~/.aws/config
 
 # Ver qué perfiles tienen llaves, sin mostrar las llaves
-Select-String -Path "$HOME\.aws\credentials" -Pattern "^\["
+grep "\[" ~/.aws/credentials
 ```
 
 | Archivo | Qué contiene |
 |---|---|
-| `$HOME\.aws\credentials` | Las llaves de acceso de cada perfil |
-| `$HOME\.aws\config` | La región y el formato de cada perfil |
+| `~/.aws/credentials` | Las llaves de acceso de cada perfil |
+| `~/.aws/config` | La región y el formato de cada perfil |
 
 Para eliminar un perfil, se borra su bloque en ambos archivos.
 
-> No uses `Get-Content "$HOME\.aws\credentials"` mientras compartes pantalla: muestra tus claves secretas.
+> No uses `cat ~/.aws/credentials` mientras compartes pantalla: muestra tus claves secretas.
 
 ## 8. Filtrar la salida con --query
 
-```powershell
+```bash
 # Un solo campo
 aws sts get-caller-identity --query "Arn"
 
@@ -159,7 +150,7 @@ aws iam list-users --query "length(Users)"
 
 ## 9. Ayuda
 
-```powershell
+```bash
 # Ayuda general
 aws help
 
@@ -174,7 +165,7 @@ La ayuda se abre en un visor: se sale con la tecla `q`.
 
 ## 10. Comodidad
 
-```powershell
+```bash
 # Que las respuestas largas no se abran en un visor
 aws configure set cli_pager ""
 
@@ -186,7 +177,7 @@ aws sts get-caller-identity --debug
 
 ## 11. Variables de entorno
 
-Tienen prioridad sobre los archivos de configuración y duran hasta cerrar la sesión de PowerShell.
+Tienen prioridad sobre los archivos de configuración y duran hasta cerrar la terminal.
 
 | Variable | Qué define |
 |---|---|
@@ -194,25 +185,12 @@ Tienen prioridad sobre los archivos de configuración y duran hasta cerrar la se
 | `AWS_REGION` | La región a usar |
 | `AWS_DEFAULT_OUTPUT` | El formato de salida |
 
-```powershell
-# Ver las variables de entorno cuyo nombre empieza por AWS
-Get-ChildItem Env:AWS*
+```bash
+# Ver cuáles están definidas (solo los nombres)
+env | grep AWS | cut -d= -f1
 
-# Quitar una variable de la sesión actual (reemplaza <VARIABLE>)
-Remove-Item Env:<VARIABLE>
-```
-
-Para CMD, los equivalentes básicos son:
-
-```cmd
-:: Definir una variable durante esta ventana de CMD
-set AWS_PROFILE=<perfil>
-
-:: Quitarla durante esta ventana de CMD
-set AWS_PROFILE=
-
-:: Ver las variables AWS definidas
-set AWS
+# Quitar una
+unset <VARIABLE>
 ```
 
 ## 12. Orden de prioridad
@@ -221,13 +199,13 @@ Cuando un valor está definido en varios lugares, gana el primero de esta lista:
 
 1. La opción en el comando (`--region`, `--profile`, `--output`).
 2. Las variables de entorno.
-3. Los archivos `%USERPROFILE%\.aws\credentials` y `%USERPROFILE%\.aws\config`.
+3. Los archivos `~/.aws/credentials` y `~/.aws/config`.
 
 ## 13. Errores frecuentes
 
 | Error | Causa | Solución |
 |---|---|---|
-| `aws: command not found` o `aws no se reconoce` | La CLI no está instalada o no está en el PATH | Instalarla y abrir una terminal nueva |
+| `aws: command not found` | La CLI no está instalada | Instalarla |
 | `Unable to locate credentials` | No se ha corrido `aws configure` | `aws configure` |
 | `InvalidClientTokenId` | La llave no es válida o fue borrada | Crear otra llave y reconfigurar |
 | `SignatureDoesNotMatch` | La clave secreta está mal copiada | Repetir `aws configure` |

@@ -9,7 +9,6 @@ Al terminar esta guía tendrás un usuario de trabajo, la AWS CLI instalada y tu
 - Una cuenta de AWS activa.
 - MFA activado en tu cuenta.
 - Saber cuál es la región de tu proyecto. La ves en la dirección de la consola: `...us-east-2.console.aws.amazon.com...` significa `us-east-2`.
-- Windows 10 o 11 y acceso a PowerShell.
 
 ### 1. Crear tu usuario de trabajo y sus llaves (en la consola)
 
@@ -23,43 +22,41 @@ Al terminar esta guía tendrás un usuario de trabajo, la AWS CLI instalada y tu
 
 > Verifica en la pestaña **Permisos** del usuario que aparezca `AdministratorAccess`. Si no quedó marcada, el usuario no podrá hacer nada.
 
-### 2. Instalar la AWS CLI v2 en Windows
+### 2. Instalar la AWS CLI v2
 
-Primero abre **PowerShell** y revisa si ya la tienes:
+Primero revisa si ya la tienes:
 
-```powershell
+```bash
 aws --version
 ```
 
-Si responde `aws-cli/2.x.x`, salta al paso 3. Si el comando no se reconoce, instala la CLI.
+Si responde `aws-cli/2.x.x`, salta al paso 3. Si no, instálala.
 
-1. Abre la guía oficial de instalación para Windows:
-   https://docs.aws.amazon.com/es_es/cli/latest/userguide/getting-started-install.html
-2. Descarga el instalador MSI de AWS CLI v2 para Windows.
-3. Ejecuta el archivo `.msi` y sigue el asistente de instalación.
-4. Cierra y vuelve a abrir PowerShell.
+**Linux (Ubuntu):**
 
-Comprueba la instalación:
-
-```powershell
+```bash
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
+unzip awscliv2.zip
+sudo ./aws/install
 aws --version
 ```
 
-Debe mostrar una versión `aws-cli/2.x.x`.
+Si `unzip` no existe: `sudo apt install unzip`.
 
-Para comprobar dónde quedó instalado:
+> No uses `sudo apt install awscli`: puede instalar la versión 1 o una desactualizada.
 
-```powershell
-(Get-Command aws).Source
+**Windows y macOS:** sigue la guía oficial:
+https://docs.aws.amazon.com/es_es/cli/latest/userguide/getting-started-install.html
+
+Al terminar puedes borrar el instalador:
+
+```bash
+rm -r aws awscliv2.zip
 ```
-
-> No instales AWS CLI desde un paquete de terceros. Usa el instalador oficial de AWS.
 
 ### 3. Configurar la AWS CLI
 
-En PowerShell, ejecuta:
-
-```powershell
+```bash
 aws configure
 ```
 
@@ -72,11 +69,9 @@ Pide cuatro datos:
 | Default region name | La región de tu proyecto, por ejemplo `us-east-2` |
 | Default output format | `json` |
 
-Cuando escribas la clave secreta, la terminal no mostrará los caracteres. Es normal.
-
 ### 4. Comprobar la conexión
 
-```powershell
+```bash
 aws sts get-caller-identity
 ```
 
@@ -94,7 +89,7 @@ El `Arn` debe terminar en `user/` seguido del nombre de tu usuario. Este comando
 
 ### 5. Comprobar los permisos
 
-```powershell
+```bash
 aws iam list-users
 ```
 
@@ -102,7 +97,7 @@ Si muestra la lista de usuarios, tu usuario tiene permisos. Si responde `AccessD
 
 ### 6. Ver o cambiar la configuración
 
-```powershell
+```bash
 # Ver toda la configuración actual
 aws configure list
 
@@ -113,18 +108,12 @@ aws configure get region
 aws configure set region us-east-2
 ```
 
-### Dónde queda guardado en Windows
+### Dónde queda guardado
 
 | Archivo | Qué contiene |
 |---|---|
-| `%USERPROFILE%\.aws\credentials` | Tus llaves de acceso |
-| `%USERPROFILE%\.aws\config` | La región y el formato de salida |
-
-Desde PowerShell, puedes listar la carpeta con:
-
-```powershell
-Get-ChildItem "$HOME\.aws"
-```
+| `~/.aws/credentials` | Tus llaves de acceso |
+| `~/.aws/config` | La región y el formato de salida |
 
 Están fuera de la carpeta del proyecto, así que no se suben a GitHub por accidente.
 
@@ -132,7 +121,7 @@ Están fuera de la carpeta del proyecto, así que no se suben a GitHub por accid
 
 | Error | Causa | Solución |
 |---|---|---|
-| `aws no se reconoce como nombre de un cmdlet` | La CLI no está instalada o PowerShell no ha actualizado el PATH | Repetir el paso 2 y abrir una terminal nueva |
+| `aws: command not found` | La CLI no está instalada | Repetir el paso 2 |
 | `InvalidClientTokenId` o `SignatureDoesNotMatch` | Llave mal copiada | Repetir `aws configure` |
 | `AccessDenied ... no identity-based policy allows` | Al usuario le falta la política | Adjuntar `AdministratorAccess` |
 | `NoRegion` | No se configuró región | `aws configure set region <región>` |
@@ -142,5 +131,4 @@ Están fuera de la carpeta del proyecto, así que no se suben a GitHub por accid
 
 - Nunca subas el `.csv` ni tus llaves a GitHub, ni las pegues en un chat.
 - No guardes el `.csv` dentro de la carpeta del proyecto.
-- Si una llave se expone, desactívala o elimínala de inmediato en IAM y crea otra.
-- No compartas tu pantalla mientras muestras el contenido de `credentials`.
+- Si una llave se expone, bórrala de inmediato en IAM y crea otra.
